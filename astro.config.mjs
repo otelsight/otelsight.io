@@ -11,6 +11,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'otelsight',
+      disable404Route: true, // src/pages/404.astro
       description: 'Test OpenTelemetry Collector config changes in CI: lost errors, removed attributes and new series on every pull request.',
       logo: { light: './src/assets/mark.svg', dark: './src/assets/mark-dark.svg', alt: '' },
       favicon: '/assets/favicon.svg',
