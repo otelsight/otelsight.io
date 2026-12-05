@@ -1,6 +1,7 @@
 /* The landing page (src/pages/index.astro) and brand colors. */
 :root[data-theme="light"] .lp {
   --pt-accent: #5b4bdb;
+  --pt-amber: #f5a623; /* the check in the logo */
   --pt-accent-ink: #ffffff;
   --pt-bg-alt: #f6f6fb;
   --pt-card: #ffffff;
@@ -25,6 +26,7 @@
 
 :root[data-theme="dark"] .lp, :root:not([data-theme="light"]) .lp {
   --pt-accent: #8f82ff;
+  --pt-amber: #f5a623;
   --pt-accent-ink: #11101a;
   --pt-bg-alt: #1b1a26;
   --pt-card: #22212f;
@@ -51,13 +53,14 @@
 .pt-hero {
   background:
     radial-gradient(75rem 37.5rem at 85% -10%, rgba(143, 130, 255, 0.35), transparent 60%),
+    radial-gradient(50rem 30rem at 0% 110%, rgba(245, 166, 35, 0.14), transparent 60%),
     linear-gradient(180deg, var(--md-primary-fg-color--dark), var(--md-primary-fg-color));
   color: #f4f3ff;
   padding: 5rem 0 5.625rem;
 }
 .pt-hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.75rem; align-items: center; }
-.pt-eyebrow { margin: 0 0 0.9375rem; font-size: 0.9375rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
-.pt-hero h1 { margin: 0 0 1.25rem; font-size: 3.25rem; line-height: 1.12; font-weight: 800; color: inherit; letter-spacing: -0.01em; }
+.pt-eyebrow { margin: 0 0 0.9375rem; font-size: 0.9375rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pt-amber); }
+.pt-hero h1 { margin: 0 0 1.25rem; font-size: 2.875rem; line-height: 1.12; font-weight: 800; color: inherit; letter-spacing: -0.01em; }
 .pt-hero h1 span { color: #c9c1ff; }
 .pt-lede { font-size: 1.3125rem; line-height: 1.6; margin: 0 0 2.1875rem; opacity: 0.92; max-width: 42.5rem; }
 .pt-cta { display: flex; flex-wrap: wrap; gap: 0.9375rem; }
@@ -66,13 +69,14 @@
 .pt-hero .lp-btn--primary,
 .pt-final .lp-btn--primary { background: var(--pt-accent); border-color: var(--pt-accent); color: var(--pt-accent-ink); }
 .pt-hero .lp-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
-.pt-hero .lp-btn--primary:hover { background: #fff; border-color: #fff; color: #1d1a38; }
+.pt-hero .lp-btn--primary:hover,
+.pt-final .lp-btn--primary:hover { background: var(--pt-amber); border-color: var(--pt-amber); color: #1d1a38; }
 .pt-install {
   margin: 1.875rem 0 0; padding: 0.875rem 1.25rem; border-radius: 0.625rem; overflow-x: auto;
   background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.15); font-size: 0.975rem;
 }
 .pt-install code { background: none; color: #f4f3ff; padding: 0; }
-.pt-prompt { opacity: 0.6; margin-right: 0.625rem; user-select: none; }
+.pt-prompt { color: var(--pt-amber); margin-right: 0.625rem; user-select: none; }
 
 /* The PR comment mock */
 .pt-comment {
@@ -114,13 +118,13 @@
 .pt-card p { margin: 0; color: var(--pt-muted); font-size: 1.025rem; line-height: 1.55; }
 .pt-card--link { transition: border-color 0.15s, transform 0.15s; }
 a.pt-card--link { color: var(--pt-ink); }
-.pt-card--link:hover { border-color: var(--pt-accent); transform: translateY(-2px); }
+.pt-card--link:hover { border-color: var(--pt-amber); transform: translateY(-2px); }
 
 ol.pt-steps:not([hidden]) { list-style: none; margin: 1.875rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.875rem; }
 ol.pt-steps li { margin: 0; }
 .pt-step {
   display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  background: var(--pt-accent); color: var(--pt-accent-ink); font-weight: 700; margin-bottom: 0.75rem;
+  background: var(--pt-amber); color: #1d1a38; font-weight: 700; margin-bottom: 0.75rem;
 }
 .pt-steps h3 { margin: 0 0 0.5rem; font-size: 1.25rem; color: var(--pt-ink); }
 .pt-steps p { margin: 0; color: var(--pt-muted); font-size: 1.0625rem; line-height: 1.6; }
