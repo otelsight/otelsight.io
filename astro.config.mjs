@@ -1,5 +1,5 @@
 // The otelsight.io site: the landing page (src/pages/index.astro) and the docs, which live in
-// ../docs as plain Markdown and are copied into src/content/docs by scripts/sync-docs.mjs.
+// otelsight/otelsight's docs/ as plain Markdown and are copied into src/content/docs by scripts/sync-docs.mjs.
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 

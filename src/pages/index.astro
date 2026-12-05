@@ -3,11 +3,12 @@
 // that test/repo checks for length. The hero comment is examples/regressions/error-drop/expected.md,
 // the real output of `otelsight diff` on that demo.
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { resolve } from 'node:path';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import '../styles/landing.css';
 
-const index = readFileSync(join(process.cwd(), '../docs/index.md'), 'utf8');
+// The otelsight checkout, as in scripts/sync-docs.mjs.
+const index = readFileSync(resolve(process.env.OTELSIGHT_DIR ?? 'otelsight', 'docs/index.md'), 'utf8');
 const field = (key: string) => index.match(new RegExp(`^${key}: "(.*)"$`, 'm'))![1];
 const title = field('title');
 const description = field('description');

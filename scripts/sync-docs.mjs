@@ -1,16 +1,18 @@
-// Copies ../docs into the Starlight site: the Markdown pages into src/content/docs and the
-// assets and robots.txt into public/. The docs stay plain Markdown that GitHub renders; this is
-// the only place that knows how they become site pages:
+// Copies the docs of an otelsight checkout (OTELSIGHT_DIR, default ./otelsight) into the Starlight
+// site: the Markdown pages into src/content/docs and the assets and robots.txt into public/. The
+// docs live in otelsight/otelsight as plain Markdown that GitHub renders; this is the only place
+// that knows how they become site pages:
 //   - the front matter `title` is the search title (<title>), the page's H1 is its heading;
 //   - `--8<-- "path"` includes a file from the repository, keeping the line's indentation;
 //   - links between pages (`diff.md#x`) become site URLs (`/diff/#x`).
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const site = dirname(dirname(fileURLToPath(import.meta.url)));
-const repo = dirname(site);
+// The otelsight checkout: its docs/, the files `--8<--` includes, and its git history for the dates.
+const repo = resolve(site, process.env.OTELSIGHT_DIR ?? 'otelsight');
 const docs = join(repo, 'docs');
 const out = join(site, 'src/content/docs');
 
