@@ -14,6 +14,8 @@
   --pt-code-str: #8fd6a8;
   --pt-code-com: #8a879e;
   --pt-down: #c0392b;
+  --pt-th-bg: #ebe8ff;
+  --pt-table-border: #cfcde3;
   --pt-warn-bg: #fff8e1;
   --pt-warn-border: #e0a400;
   --pt-review-bg: #f5f0ff;
@@ -35,6 +37,8 @@
   --pt-muted: #a6a4bb;
   --pt-code-bg: #0f0e16;
   --pt-down: #ff7b6e;
+  --pt-th-bg: #2e2b48;
+  --pt-table-border: #45435e;
   --pt-warn-bg: #2d2714;
   --pt-warn-border: #c99a1c;
   --pt-review-bg: #241c3a;
@@ -95,11 +99,12 @@
 .pt-sub-note { font-size: 0.8rem; color: var(--pt-muted); margin: 0.35rem 0 !important; }
 .pt-callout ul { margin: 0.25rem 0 0; padding-left: 1.375rem; }
 .pt-table { overflow-x: auto; }
-.pt-comment table { display: table; width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.9375rem; }
-.pt-comment th, .pt-comment td { padding: 0.4375rem 0.625rem; border: 1px solid var(--pt-border); text-align: right; white-space: nowrap; }
+.pt-comment table { display: table; width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.pt-comment th, .pt-comment td { padding: 0.4375rem 0.625rem; border: 1px solid var(--pt-table-border); text-align: right; white-space: nowrap; }
 .pt-comment th:first-child, .pt-comment td:first-child { text-align: left; }
-.pt-comment th { background: var(--pt-bg-alt); }
-.pt-down { color: var(--pt-down); font-style: normal; }
+.pt-comment th { background: var(--pt-th-bg); font-weight: 700; }
+.pt-comment td { color: var(--pt-ink); }
+.pt-down { color: var(--pt-down); font-style: normal; font-weight: 600; }
 .pt-details { color: var(--pt-muted); }
 .pt-foot { font-size: 0.85rem; color: var(--pt-muted); }
 
@@ -191,7 +196,7 @@ main:has(.lp) .content-panel { padding-top: 0; border-top: 0; }
 .pt-hero__grid > *, .pt-split > *, .pt-grid > *, .pt-cta > * { min-width: 0; }
 @media (max-width: 40rem) {
   .pt-install, .pt-install code, .pt-code, .pt-code code { white-space: pre-wrap !important; overflow-wrap: anywhere; word-break: break-word; }
-  .pt-comment table { width: 100% !important; table-layout: fixed; font-size: 0.7rem !important; }
+  .pt-comment table { width: 100% !important; table-layout: fixed; font-size: 0.8125rem !important; }
   .pt-comment th, .pt-comment td { white-space: normal !important; padding: 0.3rem 0.35rem !important; overflow-wrap: anywhere; }
   .pt-comment th:first-child, .pt-comment td:first-child { width: 30%; overflow-wrap: normal; }
 }
