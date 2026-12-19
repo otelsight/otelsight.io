@@ -8,8 +8,8 @@
     "dev": "node scripts/sync-docs.mjs && astro dev"
   },
   "dependencies": {
-    "@astrojs/starlight": "0.43.2",
-    "astro": "7.4.13"
+    "@astrojs/starlight": "0.43.3",
+    "astro": "7.5.2"
   },
   "engines": { "node": ">=22.23.4" }
 }
